@@ -15,7 +15,7 @@
     padding: 10px;
 }
 
-/* Logo on left */
+/* Logo */
 .logo-img {
     width: 50px;
     height: 50px;
@@ -23,8 +23,8 @@
     object-fit: cover;
 }
 
-/* Navigation links */
-.navbar ul {
+/* Navigation Contents */
+.nav-menu {
     list-style-type: none;
     position: absolute;
     left: 0;
@@ -34,45 +34,35 @@
     white-space: nowrap;
 }
 
-.navbar ul li {
+.nav-menu li {
     display: inline-block;
 }
 
-.navbar ul li a {
+.nav-menu li a {
     color: rgb(8, 8, 8);
     text-decoration: none;
     display: block;
     padding: 10px 15px;
 }
 
-/* Username and hamburger container */
-.nav-right {
-    float: right;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    position: relative;
-    z-index: 11;
-}
-
-/* Username button */
+/* Username Button */
 .button {
+    float: right;
     padding: 10px 20px;
     background-color: #c7c8c9;
     color: rgb(60, 45, 45);
     border: none;
     border-radius: 5px;
     cursor: pointer;
+    position: relative;
+    z-index: 2;
 }
 
-/* Hide checkbox and hamburger by default */
-#menu-toggle {
-    display: none;
-}
-
+/* Hamburger hidden by default */
 .hamburger {
     display: none;
-    font-size: 28px;
+    border: none;
+    background: none;
     cursor: pointer;
 }
 
@@ -131,6 +121,10 @@ p {
     cursor: pointer;
 }
 
+.book-button:hover {
+    transform: translateX(10px);
+}
+
 /* TABLET RESPONSIVENESS */
 
 @media screen and (max-width: 768px) {
@@ -139,7 +133,7 @@ p {
         padding: 10px 15px;
     }
 
-    .navbar ul li a {
+    .nav-menu li a {
         padding: 10px 8px;
         font-size: 13px;
     }
@@ -177,40 +171,59 @@ p {
         height: 40px;
     }
 
+    /* Username */
     .button {
         padding: 8px 12px;
     }
 
-    /* Show hamburger only on mobile */
+    /* Hamburger Button */
     .hamburger {
         display: block;
+        position: absolute;
+        right: 105px;
+        top: 15px;
         font-size: 25px;
+        z-index: 12;
     }
 
-    /* Hide navigation initially */
-    .navbar ul {
-        display: none;
-        position: absolute;
+    /* Sliding Navigation Menu */
+    .nav-menu {
+        display: block;
+        position: fixed;
         top: 60px;
-        left: 0;
-        width: 100%;
+        right: 0;
+        left: auto;
+        width: 250px;
+        height: calc(100vh - 60px);
         background-color: #eeecec;
         text-align: center;
-        padding: 15px 0;
+        padding: 20px 0;
         z-index: 10;
+
+        /* Initially outside the screen */
+        transform: translateX(100%);
     }
 
-    .navbar ul li {
+    .nav-menu li {
         display: block;
-        padding: 8px;
+        padding: 10px;
     }
 
-    /* Show navigation when checkbox is checked */
-    #menu-toggle:checked ~ ul {
-        display: block;
+    .nav-menu li a {
+        font-size: 16px;
     }
 
-    /* Hero section */
+    /* Show menu when hamburger gets focus */
+    .hamburger:focus + .nav-menu {
+        transform: translateX(0);
+    }
+
+    /* Sliding animation */
+    .nav-menu {
+        transition: transform 0.4s ease;
+    }
+
+    /* Hero Section */
     .hero {
         text-align: center;
         padding: 35px 20px;
