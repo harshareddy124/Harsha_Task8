@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Task 8</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+    <!-- Navbar -->
     <nav class="navbar">
 
         <!-- Logo -->
@@ -15,22 +18,21 @@
              src="img/logo.jpg"
              alt="logo">
 
-        <!-- Checkbox for Hamburger Menu -->
-        <input type="checkbox" id="menu-toggle">
+        <!-- Hamburger Button -->
+        <button class="hamburger" type="button">
+            ☰
+        </button>
 
         <!-- Navigation Contents -->
-        <ul>
+        <ul class="nav-menu">
             <li><a href="#">Home</a></li>
             <li><a href="#">Services</a></li>
             <li><a href="#">About Us</a></li>
             <li><a href="#">Contact Us</a></li>
         </ul>
 
-        <!-- Username and Hamburger -->
-        <div class="nav-right">
-            <button class="button">Username</button>
-            <label for="menu-toggle" class="hamburger">☰</label>
-        </div>
+        <!-- Username Button -->
+        <button class="button">Username</button>
 
     </nav>
 
@@ -38,6 +40,7 @@
     <section class="hero">
 
         <div class="left-div">
+
             <p>Revitalize Your</p>
             <p>Clothes with Expert</p>
             <p class="p1">Laundry Services!</p>
@@ -51,10 +54,13 @@
             <button class="book-button">
                 Book a service today
             </button>
+
         </div>
 
         <div class="right-div">
-            <img src="img/main-img.webp" alt="Laundry service" width="500">
+            <img src="img/main-img.webp"
+                 alt="Laundry service"
+                 width="500">
         </div>
 
     </section>
